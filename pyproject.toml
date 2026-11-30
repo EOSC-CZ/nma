@@ -7,7 +7,7 @@ authors = []
 dependencies = [
     "json5",
     "oarepo[s3,rdm]>=14.0.0,<15.0.0",
-    "oarepo-app[ccmm,production,oaipmh-harvester]>=8.0.0,<9.0.0",
+    "oarepo-app[ccmm,production,oaipmh-harvester]>=8.2.0,<9.0.0",
     "python-dotenv",
     "beautifulsoup4",
     "rapidfuzz",
