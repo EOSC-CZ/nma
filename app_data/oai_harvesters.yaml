@@ -98,7 +98,8 @@
   loader: zenodo
   transformer:
     - "zenodo"
-  setspec: 'communities:aiscr AND resource_type.type:dataset'
+  setspec: 'communities:aiscr AND (resource_type.type:(video OR dataset OR image OR lesson OR model OR physicalobject OR software
+  OR workflow) OR resource_type.subtype:publication-annotationcollection)'
 
 # Czech Academy of Sciences, Institute of Archaeology, Prague Zenodo community
 # https://www.zenodo.org/communities/iap-cas
@@ -111,7 +112,8 @@
   loader: zenodo
   transformer:
     - "zenodo"
-  setspec: 'communities:iap-cas AND resource_type.type:dataset'
+  setspec: 'communities:iap-cas AND (resource_type.type:(video OR dataset OR image OR lesson OR model OR physicalobject OR software
+  OR workflow) OR resource_type.subtype:publication-annotationcollection)'
 
 # Czech Academy of Sciences, Institute of Archaeology, Brno Zenodo community
 # https://www.zenodo.org/communities/arub
@@ -124,7 +126,8 @@
   loader: zenodo
   transformer:
     - "zenodo"
-  setspec: 'communities:arub AND resource_type.type:dataset'
+  setspec: 'communities:arub AND (resource_type.type:(video OR dataset OR image OR lesson OR model OR physicalobject OR software
+  OR workflow) OR resource_type.subtype:publication-annotationcollection)'
 
 # University of Ostrava Zenodo community
 # https://zenodo.org/communities/university-of-ostrava
@@ -137,7 +140,8 @@
   loader: zenodo
   transformer:
     - "zenodo"
-  setspec: 'communities:university-of-ostrava AND resource_type.type:dataset'
+  setspec: 'communities:university-of-ostrava AND (resource_type.type:(video OR dataset OR image OR lesson OR model OR physicalobject OR software
+  OR workflow) OR resource_type.subtype:publication-annotationcollection)'
 
 # Forestry and Game Management Research Institute Zenodo community
 # https://zenodo.org/communities/vulhm
@@ -150,7 +154,8 @@
   loader: zenodo
   transformer:
     - "zenodo"
-  setspec: 'communities:vulhm AND resource_type.type:dataset'
+  setspec: 'communities:vulhm AND (resource_type.type:(video OR dataset OR image OR lesson OR model OR physicalobject OR software
+  OR workflow) OR resource_type.subtype:publication-annotationcollection)'
 
 # Quantum Materials for Sustainability Zenodo community
 # https://zenodo.org/communities/qm4st
@@ -163,7 +168,8 @@
   loader: zenodo
   transformer:
     - "zenodo"
-  setspec: 'communities:qm4st AND resource_type.type:dataset'
+  setspec: 'communities:qm4st AND (resource_type.type:(video OR dataset OR image OR lesson OR model OR physicalobject OR software
+  OR workflow) OR resource_type.subtype:publication-annotationcollection)'
 
 
 - id: digitalia
@@ -210,7 +216,8 @@
   loader: zenodo
   transformer:
     - "zenodo"
-  setspec: 'communities:imc-cas AND resource_type.type:dataset'
+  setspec: 'communities:imc-cas AND (resource_type.type:(video OR dataset OR image OR lesson OR model OR physicalobject OR software
+  OR workflow) OR resource_type.subtype:publication-annotationcollection)'
 
 # https://zenodo.org/communities/fnbrno
 - id: zenodo-fnbrno
@@ -222,7 +229,8 @@
   loader: zenodo
   transformer:
     - "zenodo"
-  setspec: 'communities:fnbrno AND resource_type.type:dataset'
+  setspec: 'communities:fnbrno AND (resource_type.type:(video OR dataset OR image OR lesson OR model OR physicalobject OR software
+  OR workflow) OR resource_type.subtype:publication-annotationcollection)'
 # DataCite REST API - datasets with a creator / contributor affiliated (ROR) in the Czech Republic.
 # Fallback: records also harvested from their repository are written by that harvester
 # (skip-if-owned). DataCite OAI-PMH supports provider/client sets only, hence the REST loader.
@@ -251,4 +259,5 @@
   loader: zenodo
   transformer:
     - "zenodo"
-  setspec: 'communities:mendelu AND resource_type.type:dataset'
+  setspec: 'communities:mendelu AND (resource_type.type:(video OR dataset OR image OR lesson OR model OR physicalobject OR software
+  OR workflow) OR resource_type.subtype:publication-annotationcollection)'
