@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import traceback
+import copy
 from datetime import datetime, timedelta, timezone
 from typing import TYPE_CHECKING
 
@@ -11,7 +12,7 @@ from invenio_jobs.jobs import JobType
 from invenio_records_resources.proxies import current_service_registry
 from opensearch_dsl import Q
 
-from ..config import LAST_CHECKED_THRESHOLD_DAYS
+from ..config import CHECK_AVAILABILITY_BATCH_SIZE, LAST_CHECKED_THRESHOLD_DAYS
 from ..utils import check_url_availability, create_session_with_retries
 
 if TYPE_CHECKING:
@@ -41,9 +42,20 @@ def check_availability_task():
     # Get datasets service
     datasets_service = current_service_registry.get("datasets")
 
-    # Search datasets
+    search_options = copy.deepcopy(datasets_service.config.search)
+    search_options.sort_options = {
+        "last_checked": {
+            "title": "Last checked",
+            "fields": [
+                {"metadata.last_checked": {"order": "asc", "missing": "_first"}}
+            ],
+        }
+    }
     results = datasets_service.search(
-        system_identity, params={"size": 100}, extra_filter=extra_filter
+        system_identity,
+        params={"size": CHECK_AVAILABILITY_BATCH_SIZE, "sort": "last_checked"},
+        extra_filter=extra_filter,
+        search_opts=search_options,
     )
 
     # be very polite here
