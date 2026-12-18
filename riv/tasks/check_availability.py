@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import traceback
-import copy
 from datetime import datetime, timedelta, timezone
 from typing import TYPE_CHECKING
 
@@ -42,20 +41,10 @@ def check_availability_task():
     # Get datasets service
     datasets_service = current_service_registry.get("datasets")
 
-    search_options = copy.deepcopy(datasets_service.config.search)
-    search_options.sort_options = {
-        "last_checked": {
-            "title": "Last checked",
-            "fields": [
-                {"metadata.last_checked": {"order": "asc", "missing": "_first"}}
-            ],
-        }
-    }
     results = datasets_service.search(
         system_identity,
         params={"size": CHECK_AVAILABILITY_BATCH_SIZE, "sort": "last_checked"},
         extra_filter=extra_filter,
-        search_opts=search_options,
     )
 
     # be very polite here
