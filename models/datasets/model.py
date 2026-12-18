@@ -25,6 +25,7 @@ from oarepo_model.customizations import (
     AddMetadataExport,
     AddMetadataImport,
     AddServiceComponent,
+    AddSortOption,
     AddToList,
     PatchIndexPropertyMapping,
     PatchIndexSettings,
@@ -270,6 +271,12 @@ datasets_model = model(
                 "metadata.resource_type",
                 "metadata.languages",
             ],
+        ),
+        # never checked records first, then the least recently checked ones
+        AddSortOption(
+            "last_checked",
+            _("Last checked"),
+            {"metadata.last_checked": {"order": "asc", "missing": "_first"}},
         ),
         AddToList("record_dumper_extensions", IsHarvestedDumperExt()),
         # index tweaks

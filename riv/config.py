@@ -26,6 +26,8 @@ RIV_CURATORS_GROUP_ID = "riv_curators"
 # Revalidate the persistent URL if it was last checked more than this number of days ago
 LAST_CHECKED_THRESHOLD_DAYS = 2
 
+CHECK_AVAILABILITY_BATCH_SIZE = 100
+
 DATACITE_URL = "https://api.datacite.org/dois"
 HANDLE_URL = "https://hdl.handle.net"
 CROSSREF_URL = "https://api.crossref.org/works/doi"
