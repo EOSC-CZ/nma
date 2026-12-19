@@ -1,4 +1,5 @@
 import logging
+import re
 import traceback
 from collections.abc import Mapping
 from functools import wraps
@@ -17,6 +18,7 @@ from flask import (
 )
 from flask_login import current_user, login_required
 from flask_menu import current_menu
+from flask_principal import RoleNeed
 from invenio_app_rdm.records_ui.views.decorators import no_cache_response
 from invenio_i18n import lazy_gettext as _
 from invenio_pidstore.errors import PIDAlreadyExists, PIDDoesNotExistError
@@ -26,6 +28,7 @@ from invenio_records_resources.services.errors import (
 from markupsafe import Markup, escape
 from oarepo_related_resources.errors import PIDDoesNotExistError as UnresolvablePIDError
 from oarepo_related_resources.errors import PIDProcessingError, UnsupportedPIDError
+from oarepo_related_resources.resolvers.base import ResolverProblem, ResolverProblemLevel
 from oarepo_runtime.typing import record_from_result
 from oarepo_ui.overrides import UIComponent
 from oarepo_ui.overrides.components import UIComponentImportMode
@@ -50,15 +53,19 @@ from oarepo_ui.resources.decorators import (
 from oarepo_ui.utils import can_view_deposit_page
 from werkzeug.exceptions import HTTPException
 
+from riv.config import RIV_CURATORS_GROUP_ID
 from riv.proxies import current_resolver_registry, current_riv_extension
 from riv.records.api import generate_id
 from riv.records.create_record import create_record
 from riv.records.utils import create_user_edit_grant, user_edit_grant_and_notification
-from riv.resolvers.utils import normalize_identifier_into_resolution_url
-from riv.views import RegisterForm
+from riv.resolvers.utils import id_from_uri, normalize_identifier_into_resolution_url
+from riv.views import CuratorRegisterForm, RegisterForm
 from ui.resources.components.oai_record import OAIRecordComponent
 from ui.resources.components.placeholder_remover import PlaceholderRemoverComponent
 from ui.resources.components.support_contact import RDMSupportContactComponent
+
+# a URI with a scheme, e.g. ivo://...; http(s) ones are handled by the resolvers
+URI_REGEX = re.compile(r"^[a-z][a-z0-9+.-]*://", re.IGNORECASE)
 
 logger = logging.getLogger("DatasetsUI")
 
@@ -175,6 +182,7 @@ class DatasetsUIResource(CCMMRecordsUIResource):
         4. Check if a record with that ID exists
         5. Redirect to the record detail page if it exists
         6. Redirect to the registration page if it doesn't exist
+        Other URIs (e.g. ``ivo://...``, registered by curators) redirect to their record if it exists.
         """
         query = request.args.get("q", "").strip()
         normalized_query = normalize_identifier_into_resolution_url(query)
@@ -202,6 +210,15 @@ class DatasetsUIResource(CCMMRecordsUIResource):
                 return redirect(
                     url_for("datasets_ui.deposit_create", identifier=normalized_query)
                 )
+        elif URI_REGEX.match(normalized_query):
+            possible_id = id_from_uri(normalized_query)
+            try:
+                self.api_service.read(identity=g.identity, id_=possible_id)
+                return redirect(
+                    url_for("datasets_ui.record_detail", pid_value=possible_id)
+                )
+            except PIDDoesNotExistError:
+                pass  # not registered, fall back to the normal search
 
         return self._search(page, size, **kwargs)
 
@@ -211,20 +228,39 @@ class DatasetsUIResource(CCMMRecordsUIResource):
     def deposit_create(self):
         """Create and publish record by persistent identifier. Generate secret link and send email to user. Grant access to support."""
         identifier = request.args.get("identifier", "")
+        is_curator = RoleNeed(RIV_CURATORS_GROUP_ID) in g.identity.provides
+        form_cls = CuratorRegisterForm if is_curator else RegisterForm
 
         if request.method == "GET" and identifier:
-            form = RegisterForm(data={"pid": identifier})
+            form = form_cls(data={"pid": identifier})
         else:
-            form = RegisterForm()
+            form = form_cls()
 
         if form.validate_on_submit():
             pid = form.pid.data
 
             try:
-                # Normal flow: resolve metadata from the identifier
-                record_data, problems = current_resolver_registry.resolve(pid)
-
-                published_record = create_record(record_data, pid, problems)
+                if is_curator and form.persistent_url.data:
+                    # a curator registers the identifier by hand, without metadata retrieval
+                    try:
+                        record_id = current_resolver_registry.generate_id(pid)
+                    except UnsupportedPIDError:
+                        record_id = id_from_uri(pid)
+                    record_data = {"id": record_id, "metadata": {}}
+                    problems = [
+                        ResolverProblem(
+                            "manual",
+                            _("Please fill in the metadata of the record."),
+                            ResolverProblemLevel.WARNING,
+                        )
+                    ]
+                    published_record = create_record(
+                        record_data, form.persistent_url.data, problems
+                    )
+                else:
+                    # Normal flow: resolve metadata from the identifier
+                    record_data, problems = current_resolver_registry.resolve(pid)
+                    published_record = create_record(record_data, pid, problems)
                 edit_link = url_for(
                     "datasets_ui.deposit_edit",
                     pid_value=published_record["id"],
