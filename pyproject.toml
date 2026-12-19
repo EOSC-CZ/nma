@@ -114,6 +114,7 @@ module-name = [
     "i18n",
     "ui",
     "models",
+    "riv",
 ]
 
 [tool.uv.sources]
