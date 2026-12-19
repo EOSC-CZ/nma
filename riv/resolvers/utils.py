@@ -38,3 +38,8 @@ def normalize_identifier_into_resolution_url(identifier: str) -> str:
         return f"https://doi.org/{prefixed_doi_match.group(2)}"
 
     return identifier
+
+
+def id_from_uri(uri: str) -> str:
+    """Record id of an identifier without a resolver, e.g. ``ivo://CDS.VizieR/J/A+A/714/A46`` -> ``ivo/CDS.VizieR/J/A+A/714/A46``."""
+    return uri.replace("://", "/", 1)

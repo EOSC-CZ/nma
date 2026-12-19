@@ -112,8 +112,10 @@ class NMAHandleResolver(HandleResolver):
         raise ValueError(f"Could not generate pid from url: {identifier}")
 
     def can_resolve(self, persistent_url: str) -> bool:
-        persistent_url = self.normalize(persistent_url)
-        return is_handle(persistent_url) and "https://hdl.handle.net" in persistent_url
+        # check the input, normalize() prefixes any string with https://hdl.handle.net/
+        return bool(re.match(r"https?://hdl\.handle\.net/", persistent_url.strip())) and bool(
+            is_handle(self.normalize(persistent_url))
+        )
 
     def exists(self, persistent_url: str) -> bool:
         handle_url = current_app.config.get("HANDLE_URL")

@@ -6,6 +6,7 @@ i18n:
     - common
     - ui
     - models
+    - riv
     - templates
   babel_output_translations: translations
   i18next_source_paths:

@@ -8,14 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-20 12:23+0200\n"
+"POT-Creation-Date: 2026-12-19 11:44+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: /home/work/code/nma/common/workflows/default.py:359
 msgid "state:draft"
@@ -37,52 +37,76 @@ msgstr ""
 msgid "state:deleted"
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/__init__.py:190
+#: /home/work/code/nma/ui/harvest_validate.py:418
+msgid "Transformer"
+msgstr ""
+
+#: /home/work/code/nma/ui/harvest_validate.py:419
+msgid "Pasted record or metadata"
+msgstr ""
+
+#: /home/work/code/nma/ui/harvest_validate.py:420
+msgid "OAI URL"
+msgstr ""
+
+#: /home/work/code/nma/ui/harvest_validate.py:421
+msgid "Metadata format"
+msgstr ""
+
+#: /home/work/code/nma/ui/harvest_validate.py:422
+msgid "Identifier"
+msgstr ""
+
+#: /home/work/code/nma/ui/datasets/__init__.py:205
 msgid ""
 "This dataset is not yet registered in the repository. You can register it "
 "using the 'Obtain the link for RIV' button below."
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/__init__.py:228
+#: /home/work/code/nma/ui/datasets/__init__.py:254
+msgid "Please fill in the metadata of the record."
+msgstr ""
+
+#: /home/work/code/nma/ui/datasets/__init__.py:274
 msgid ""
 "Thank you for submitting the record to the National Metadata Directory. If "
 "you need to add a link to you RIV submission, please use the link below."
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/__init__.py:245
+#: /home/work/code/nma/ui/datasets/__init__.py:291
 msgid ""
 "Thank you for submitting the record to the National Metadata Directory. We "
 "detected some metadata issues within the record. To obtain a URL for RIV "
 "reporting, please check and correct the metadata below."
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/__init__.py:258
+#: /home/work/code/nma/ui/datasets/__init__.py:304
 msgid ""
 "The provided identifier is a URL that can not be registered at the moment. "
 "If your dataset does not have a DOI or a handle in URL format, please "
 "contact support at <a href=\"mailto:info@eosc.cz\">info@eosc.cz</a>."
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/__init__.py:268
+#: /home/work/code/nma/ui/datasets/__init__.py:314
 msgid ""
 "The provided identifier does not exist. Please check it for typos and try "
 "again. If the problem persists, please contact support at <a "
 "href=\"mailto:info@eosc.cz\">info@eosc.cz</a>."
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/__init__.py:277
+#: /home/work/code/nma/ui/datasets/__init__.py:323
 msgid ""
-"We were unable to resolve metadata at the moment, please try it again "
-"later. If the problem persists, please contact support at <a "
+"We were unable to resolve metadata at the moment, please try it again later."
+" If the problem persists, please contact support at <a "
 "href=\"mailto:info@eosc.cz\">info@eosc.cz</a>."
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/__init__.py:284
+#: /home/work/code/nma/ui/datasets/__init__.py:330
 #, python-format
 msgid "Error registering dataset: %(error)s"
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/__init__.py:308
+#: /home/work/code/nma/ui/datasets/__init__.py:354
 msgid "User does not have permission to edit record."
 msgstr ""
 
@@ -101,57 +125,63 @@ msgstr ""
 msgid "https://doi.org/… or https://hdl.handle.net/…"
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:34
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:47
+msgid ""
+"Curators only: fill in the landing page URL to register any identifier (e.g."
+" ivo://…) without metadata retrieval and enter the metadata by hand."
+msgstr ""
+
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:52
 msgid ""
 "The dataset must have a persistent identifier. If the dataset has multiple "
 "identifiers (e.g., both a DOI and a Handle), we recommend providing the DOI."
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:47
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:65
 msgid "What happens next?"
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:50
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:68
 msgid ""
 "If the dataset is already in the NMD, we issue the RIV link immediately. No "
 "further action is needed."
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:51
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:69
 msgid ""
 "If the dataset is not in the NMD, we attempt to automatically retrieve and "
 "download its metadata."
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:52
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:70
 msgid ""
 "If this result is a complete, valid record in the NMD, you will receive the "
 "RIV link."
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:53
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:71
 msgid ""
 "If key fields are missing, we will request additional information from you. "
 "You’ll also receive an email with a link to amend the record if corrections "
 "are needed. ⚠️ This link expires after 7 days."
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:54
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:72
 msgid ""
 "Need assistance? Contact: <a href=\"mailto:info@eosc.cz\">info@eosc.cz</a>."
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:55
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:73
 msgid ""
 "If you had to create or correct the record manually, ask your repository "
 "administrator to have the repository harvested into the NMD."
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:61
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:79
 msgid "Using a different persistent identifier?"
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:64
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:82
 msgid ""
 "NMD can discover metadata primarily for datasets identified by <a "
 "href=\"https://www.doi.org/the-identifier/what-is-a-doi/\" "
@@ -159,53 +189,53 @@ msgid ""
 "target=\"_blank\">Handle</a> identifiers."
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:67
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:85
 msgid ""
 "If your datasets use a different type of identifier, please contact us at"
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:67
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:85
 msgid "(metadata can also be entered manually if needed)."
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/record_detail/main.html:74
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/record_detail/main.html:71
 msgid "Open record management menu"
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/record_detail/main.html:76
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/record_detail/main.html:73
 msgid "Manage record"
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/record_detail/main.html:123
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/record_detail/main.html:124
 msgid "Original source check status"
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/record_detail/main.html:142
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/record_detail/main.html:143
 msgid ""
 "Original source confirmed. The dataset is still available at its "
 "authoritative repository."
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/record_detail/main.html:144
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/record_detail/main.html:145
 msgid ""
 "Original source not found. The dataset is no longer available at the "
 "specified location."
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/record_detail/main.html:146
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/record_detail/main.html:147
 msgid "Error checking original source. Unable to verify dataset availability."
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/record_detail/main.html:148
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/record_detail/main.html:149
 msgid ""
 "Original source not accessible. The dataset location cannot be reached."
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/record_detail/main.html:150
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/record_detail/main.html:151
 msgid "Warning: Issue detected with original source."
 msgstr ""
 
-#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/record_detail/main.html:160
+#: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/record_detail/main.html:161
 msgid "Last checked: "
 msgstr ""
 
@@ -255,20 +285,60 @@ msgstr ""
 msgid "metadata/languages.label"
 msgstr ""
 
-#: /home/work/code/nma/models/datasets/model.py:204
+#: /home/work/code/nma/models/datasets/model.py:205
 msgid "OpenAIRE"
 msgstr ""
 
-#: /home/work/code/nma/models/datasets/model.py:214
+#: /home/work/code/nma/models/datasets/model.py:217
+#: /home/work/code/nma/models/datasets/model.py:228
 msgid "DataCite XML"
 msgstr ""
 
-#: /home/work/code/nma/models/datasets/model.py:215
+#: /home/work/code/nma/models/datasets/model.py:218
+#: /home/work/code/nma/models/datasets/model.py:229
 msgid "Import metadata from DataCite XML format"
 msgstr ""
 
-#: /home/work/code/nma/templates/footer.html:37
-msgid "NMD"
+#: /home/work/code/nma/models/datasets/model.py:239
+msgid "CCMM 2.0.0 XML"
+msgstr ""
+
+#: /home/work/code/nma/models/datasets/model.py:240
+msgid "CCMM 2.0.0 XML document via XSLT transformation"
+msgstr ""
+
+#: /home/work/code/nma/models/datasets/model.py:278
+msgid "Last checked"
+msgstr ""
+
+#: /home/work/code/nma/riv/views.py:22
+msgid ""
+"Please enter a valid DOI (e.g., 10.xxxx/... or doi:10.xxxx/...) or full URL "
+"(e.g., https://doi.org/... or https://hdl.handle.net/...)"
+msgstr ""
+
+#: /home/work/code/nma/riv/views.py:45
+msgid "Persistent Identifier"
+msgstr ""
+
+#: /home/work/code/nma/riv/views.py:48
+msgid "Please enter a persistent identifier"
+msgstr ""
+
+#: /home/work/code/nma/riv/views.py:62
+msgid "Persistent URL (skips metadata retrieval)"
+msgstr ""
+
+#: /home/work/code/nma/riv/records/create_record.py:86
+msgid ""
+"Due to an unexpected error, the data could not be loaded correctly. Please "
+"fill in the required information and save the record. "
+msgstr ""
+
+#: /home/work/code/nma/riv/resolvers/nma_resolvers.py:93
+msgid ""
+"The metadata could not be read from the source of this identifier. Please "
+"fill it in below."
 msgstr ""
 
 #: /home/work/code/nma/templates/footer.html:43
@@ -325,19 +395,134 @@ msgstr ""
 msgid "EU and MINISTRY OF EDUCATION YOUTH AND SPORTS"
 msgstr ""
 
-#: /home/work/code/nma/templates/header_frontpage.html:27
-#: /home/work/code/nma/templates/header_frontpage.html:28
+#: /home/work/code/nma/templates/harvest_identify.html:2
+msgid "OAI-PMH source"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_identify.html:16
+#: /home/work/code/nma/templates/harvest_validate.html:35
+msgid "Identify"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_identify.html:26
+msgid "Metadata formats"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_identify.html:30
+msgid "Prefix"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_identify.html:30
+msgid "Schema"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_identify.html:30
+msgid "Namespace"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_identify.html:39
+msgid "Sets"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_identify.html:42
+#, python-format
+msgid "Showing the first %(shown)s of %(total)s sets."
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_identify.html:46
+msgid "Set"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_identify.html:46
+msgid "Name"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_validate.html:2
+msgid "Validate harvested record"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_validate.html:22
+msgid "Provide one record"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_validate.html:23
+msgid ""
+"Paste a whole OAI-PMH record or just the content of its metadata element, or"
+" enter an OAI URL, metadata format and OAI identifier to fetch it from the "
+"source. If you do both, the pasted record is used."
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_validate.html:43
+msgid ""
+"Normally leave this on oai-import. Change it only for a source that needs a "
+"special conversion."
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_validate.html:44
+msgid "Validate"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_validate.html:45
+msgid "Reset"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_validate.html:54
+msgid "Result"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_validate.html:64
+msgid "Step"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_validate.html:64
+msgid "Problem"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_validate.html:71
+msgid "Vocabulary value not found?"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_validate.html:72
+msgid "Browse the vocabularies"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_validate.html:78
+msgid "Not found in the transformed data"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_validate.html:80
+msgid "Path"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_validate.html:80
+msgid "Values"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_validate.html:80
+msgid "Example"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_validate.html:91
+msgid "Original"
+msgstr ""
+
+#: /home/work/code/nma/templates/harvest_validate.html:95
+msgid "Transformed"
+msgstr ""
+
+#: /home/work/code/nma/templates/header_frontpage.html:35
+#: /home/work/code/nma/templates/header_frontpage.html:36
 msgid "Search by title, author, or identifier (DOI, Handle)"
 msgstr ""
 
-#: /home/work/code/nma/templates/header_frontpage.html:37
+#: /home/work/code/nma/templates/header_frontpage.html:45
 #, python-format
 msgid ""
 "Search for datasets by keywords or persistent identifiers. You can also <a "
 "href=\"%(browse_url)s\">browse all records</a>."
 msgstr ""
 
-#: /home/work/code/nma/templates/header_frontpage.html:37
+#: /home/work/code/nma/templates/header_frontpage.html:45
 #, python-format
 msgid ""
 "We also invite you to try our new <a href=\"%(semantic_url)s\" "
@@ -364,9 +549,17 @@ msgid "You can now log in (using the identity you registered with):"
 msgstr ""
 
 #: /home/work/code/nma/templates/registered.html:9
-#: /home/work/code/nma/templates/semantic-ui/invenio_app_rdm/header_login.html:49
 #: /home/work/code/nma/templates/semantic-ui/invenio_app_rdm/header_login.html:53
+#: /home/work/code/nma/templates/semantic-ui/invenio_app_rdm/header_login.html:57
 msgid "Sign in"
+msgstr ""
+
+#: /home/work/code/nma/templates/nmd/invenio_communities/details/header.html:11
+msgid "Add sub-community"
+msgstr ""
+
+#: /home/work/code/nma/templates/nmd/invenio_communities/details/header.html:18
+msgid "Manage community"
 msgstr ""
 
 #: /home/work/code/nma/templates/oarepo/invenio_accounts/login_user.html:14
@@ -528,13 +721,15 @@ msgstr ""
 msgid "Recently Added Metadata"
 msgstr ""
 
-#: /home/work/code/nma/templates/semantic-ui/invenio_app_rdm/header_login.html:16
-#: /home/work/code/nma/templates/semantic-ui/invenio_app_rdm/header_login.html:18
+#: /home/work/code/nma/templates/semantic-ui/invenio_app_rdm/header_login.html:13
+#: /home/work/code/nma/templates/semantic-ui/invenio_app_rdm/header_login.html:15
+#: /home/work/code/nma/templates/semantic-ui/invenio_app_rdm/header_login.html:20
+#: /home/work/code/nma/templates/semantic-ui/invenio_app_rdm/header_login.html:22
 msgid "Log out"
 msgstr ""
 
-#: /home/work/code/nma/templates/semantic-ui/invenio_app_rdm/header_login.html:66
-#: /home/work/code/nma/templates/semantic-ui/invenio_app_rdm/header_login.html:107
+#: /home/work/code/nma/templates/semantic-ui/invenio_app_rdm/header_login.html:70
+#: /home/work/code/nma/templates/semantic-ui/invenio_app_rdm/header_login.html:111
 msgid "My account"
 msgstr ""
 

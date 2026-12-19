@@ -30,6 +30,24 @@
                         </div>
                     {% endif %}
                     </div>
+                    {% if form.persistent_url is defined %}
+                    <div class="field{% if form.persistent_url.errors %} error{% endif %}">
+                        {{ form.persistent_url.label(class="tiny") }}
+                        <div class="ui input">
+                            {{ form.persistent_url(placeholder="https://…") }}
+                        </div>
+                        {% if form.persistent_url.errors %}
+                        <div class="ui pointing red basic label">
+                        {% for error in form.persistent_url.errors %}
+                            {{ error }}
+                        {% endfor %}
+                        </div>
+                        {% endif %}
+                        <p class="text-tiny">
+                            {{ _("Curators only: fill in the landing page URL to register any identifier (e.g. ivo://…) without metadata retrieval and enter the metadata by hand.") }}
+                        </p>
+                    </div>
+                    {% endif %}
                     <p class="text-tiny">
                         {{ _("The dataset must have a persistent identifier. If the dataset has multiple identifiers (e.g., both a DOI and a Handle), we recommend providing the DOI.") }}
                     </p>
