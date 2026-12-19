@@ -242,9 +242,10 @@ class DatasetsUIResource(CCMMRecordsUIResource):
             try:
                 if is_curator and form.persistent_url.data:
                     # a curator registers the identifier by hand, without metadata retrieval
-                    try:
+                    # only http(s) ids go to the resolvers, the handle one claims any string
+                    if pid.startswith(("http://", "https://")):
                         record_id = current_resolver_registry.generate_id(pid)
-                    except UnsupportedPIDError:
+                    else:
                         record_id = id_from_uri(pid)
                     record_data = {"id": record_id, "metadata": {}}
                     problems = [
