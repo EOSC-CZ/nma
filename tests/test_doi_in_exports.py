@@ -78,3 +78,9 @@ def test_stored_record_and_handle_stay_as_they_are():
 
     assert json.loads(EXPORTS["json"].serialize_object(obj)) == obj
     assert "DOI" not in EXPORTS["datacite-json"].serialize_object(handle)
+
+
+def test_unfinished_identifier_of_a_draft_does_not_break_the_export():
+    obj = record(persistent_url=f"https://doi.org/{DOI}", identifiers=[{"scheme": "doi"}])
+
+    assert f'"identifier": "https://doi.org/{DOI}"' in EXPORTS["jsonld"].serialize_object(obj)

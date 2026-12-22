@@ -20,9 +20,9 @@ def with_doi(record):
     doi = normalize_doi(url)
     # OAI-PMH passes a record instance, copy() keeps its class
     record = copy(record)
-    record["pids"] = {**record["pids"], "doi": {"identifier": doi}}
+    record["pids"] = {**record.get("pids", {}), "doi": {"identifier": doi}}
     # harvested CCMM records have the same DOI here, it would be exported twice
-    identifiers = [i for i in metadata.get("identifiers", []) if i["identifier"].lower() != doi.lower()]
+    identifiers = [i for i in metadata.get("identifiers", []) if i.get("identifier") != doi]
     record["metadata"] = {**metadata, "identifiers": identifiers}
     return record
 
