@@ -10,6 +10,7 @@ from flask_babel import Babel
 
 from riv.records import create_record as module
 from riv.resolvers.nma_resolvers import NMAHandleResolver
+from ui.resources.components.placeholder_remover import PlaceholderRemoverComponent
 
 URL = "https://hdl.handle.net/11012/254886"
 
@@ -62,3 +63,17 @@ def test_a_complete_page_has_no_problem(monkeypatch):
         <meta name="citation_date" content="2024-05-01"></head><body></body></html>"""
 
     assert register(page, monkeypatch) == []
+
+
+@pytest.mark.parametrize(
+    ("title", "date", "shown"),
+    [("Unknown title", "2020-05-04", ("", "2020-05-04")), ("A dataset", "2025-01-01", ("A dataset", ""))],
+)
+def test_the_edit_form_clears_only_the_placeholders(title, date, shown):
+    record = {"metadata": {"title": title, "publication_date": date, "creators": []}}
+
+    PlaceholderRemoverComponent.before_ui_edit(
+        None, api_record=None, record=record, data={}, identity=None, form_config={}, ui_links={}, extra_context={}
+    )
+
+    assert (record["metadata"]["title"], record["metadata"]["publication_date"]) == shown
