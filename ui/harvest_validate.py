@@ -90,6 +90,12 @@ def check_public_url(url: str) -> None:
             raise ValueError("The URL must point to a public address")
 
 
+def raise_oai_error(root: etree._Element | None) -> None:
+    """Raise a ValueError if the response is an OAI-PMH error."""
+    if root is not None and (error := root.find(f"{OAI}error")) is not None:
+        raise ValueError(f"{error.get('code')}: {error.text or ''}")
+
+
 def wrap_metadata(root: etree._Element) -> etree._Element | None:
     """Put pasted <metadata> content into a record with a placeholder header; None if it is not metadata."""
     name = etree.QName(root)
@@ -120,8 +126,7 @@ def read_xml(xml: bytes, encoding: str | None = None, allow_metadata: bool = Fal
     )  # as scythe
     root = etree.XML(xml, parser=parser)
     warnings = [e.message for e in parser.error_log]  # truncated XML recovers silently!
-    if root is not None and (error := root.find(f"{OAI}error")) is not None:
-        raise ValueError(f"{error.get('code')}: {error.text}")
+    raise_oai_error(root)
     records = [] if root is None else [root] if root.tag == f"{OAI}record" else list(root.iter(f"{OAI}record"))
     if not records and root is not None and allow_metadata and (wrapped := wrap_metadata(root)) is not None:
         records = [wrapped]
@@ -143,13 +148,17 @@ def download(base_url: str, params: dict[str, str]) -> bytes:
     deadline = time.monotonic() + FETCH_SECONDS
     body = bytearray()
     with httpx.stream("GET", base_url, params=params, timeout=5) as response:
-        response.raise_for_status()  # also rejects redirects, httpx doesn't follow them
+        if "xml" not in response.headers.get("content-type", ""):
+            response.raise_for_status()  # also rejects redirects, httpx doesn't follow them
         for chunk in response.iter_bytes():
             body += chunk
             if len(body) > MAX_XML_BYTES:
                 raise ValueError(f"Response is larger than {MAX_XML_BYTES} bytes")
             if time.monotonic() > deadline:
                 raise ValueError(f"Response took longer than {FETCH_SECONDS} s")
+    if body and not response.is_success:  # InvenioRDM sends OAI-PMH errors with the HTTP status 422
+        raise_oai_error(etree.XML(bytes(body), parser=etree.XMLParser(recover=True, resolve_entities=False)))
+    response.raise_for_status()
     return bytes(body)
 
 
@@ -165,8 +174,7 @@ def oai_verb(base_url: str, verb: str) -> etree._Element:
     root = etree.XML(download(base_url, {"verb": verb}), parser=parser)
     if root is None:
         raise ValueError("The response is not XML")
-    if (error := root.find(f"{OAI}error")) is not None:
-        raise ValueError(f"{error.get('code')}: {error.text}")
+    raise_oai_error(root)
     if (answer := root.find(f"{OAI}{verb}")) is None:
         raise ValueError(f"The response has no {verb} element")
     return answer
