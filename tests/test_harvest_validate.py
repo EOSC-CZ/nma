@@ -7,6 +7,7 @@
 
 from types import SimpleNamespace
 
+import httpx
 import pytest
 import requests
 from flask import Flask
@@ -557,6 +558,27 @@ def test_identify_reports_each_verb_on_its_own(monkeypatch):
 def test_identify_refuses_internal_urls_without_any_request(monkeypatch):
     monkeypatch.setattr(harvest_validate, "download", lambda *_args: pytest.fail("must not be called"))
     assert "public address" in harvest_validate.identify("http://127.0.0.1/")["error"]
+
+
+@pytest.mark.parametrize(
+    ("status", "content_type", "body", "message"),
+    [
+        (422, "text/xml", oai_response('<error code="idDoesNotExist">No match</error>'), "^idDoesNotExist: No match$"),
+        (422, "text/xml", oai_response('<error code="idDoesNotExist"/>'), "^idDoesNotExist: $"),
+        (422, "text/xml", b"<error>not OAI-PMH</error>", "422 Unprocessable"),
+        (422, "text/xml", b"not XML", "422 Unprocessable"),
+        (500, "text/xml", b"", "500 Internal Server Error"),
+        pytest.param(404, "text/html", b"x" * (MAX_XML_BYTES + 1), "404 Not Found", id="large HTML page"),
+        (302, "text/html", b"", "302 Found"),
+    ],
+)
+def test_oai_error_wins_over_the_http_status(monkeypatch, status, content_type, body, message):
+    response = httpx.Response(status, headers={"Content-Type": content_type}, content=body)
+    client = httpx.Client(transport=httpx.MockTransport(lambda _request: response))
+    monkeypatch.setattr(httpx, "stream", client.stream)
+
+    with pytest.raises((ValueError, httpx.HTTPStatusError), match=message):
+        harvest_validate.read_fetch("https://1.1.1.1/oai", "ccmm-2", "oai:x:1")
 
 
 def test_page_timeout_wins_over_the_ror_timeout(monkeypatch):
