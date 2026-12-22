@@ -267,6 +267,47 @@ msgstr ""
 msgid "Import metadata from DataCite XML format"
 msgstr ""
 
+#: riv/views.py:30
+msgid "Persistent Identifier"
+msgstr ""
+
+#: riv/views.py:33
+msgid "Please enter a persistent identifier"
+msgstr ""
+
+#: riv/views.py:36
+msgid ""
+"Please enter a valid DOI (e.g., 10.xxxx/... or doi:10.xxxx/...) or full URL "
+"(e.g., https://doi.org/... or https://hdl.handle.net/...)"
+msgstr ""
+
+#: riv/records/create_record.py:34
+msgid "Title"
+msgstr ""
+
+#: riv/records/create_record.py:36
+msgid "Creators"
+msgstr ""
+
+#: riv/records/create_record.py:56
+#, python-format
+msgid ""
+"The source of this identifier does not provide all the required information. "
+"Please fill in: %(fields)s."
+msgstr ""
+
+#: riv/records/create_record.py:107
+msgid ""
+"Due to an unexpected error, the data could not be loaded correctly. Please "
+"fill in the required information and save the record. "
+msgstr ""
+
+#: riv/resolvers/nma_resolvers.py:93
+msgid ""
+"The metadata could not be read from the source of this identifier. Please "
+"fill it in below."
+msgstr ""
+
 #: /home/work/code/nma/templates/footer.html:37
 msgid "NMD"
 msgstr ""
