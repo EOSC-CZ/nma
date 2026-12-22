@@ -224,7 +224,6 @@ def rights(path, values):
         return
 
     root = E.rightsList()
-    root.append(E.rights(rightsURI="info:eu-repo/semantics/openAccess"))
 
     for value in values:
         if "rights" in value and value["rights"] is not None:

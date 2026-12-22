@@ -1,4 +1,5 @@
 from . import schema_openaire
+from ccmm_invenio.resources.serializers.ccmm.schema.access import access_right
 from flask_resources import BaseListSchema, MarshmallowSerializer
 from flask_resources.serializers import SimpleSerializer
 from invenio_rdm_records.contrib.journal.processors import JournalDataciteDumper
@@ -63,5 +64,9 @@ class OpenAIREXMLSerializer(MarshmallowSerializer):
             data["relatedIdentifiers"].append(link_to_original)
 
         data["publicationYear"] = str(data["publicationYear"])[:4]
+
+        # without the status: NMA stores no files, so it is metadata-only even for open data
+        access = access_right({**obj["access"], "status": None}, None)
+        data["rightsList"] = [{"rightsUri": f"info:eu-repo/semantics/{access}Access"}, *data.get("rightsList", [])]
 
         return data
