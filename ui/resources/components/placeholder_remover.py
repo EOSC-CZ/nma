@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from riv.resolvers.utils import TITLE_PLACEHOLDER, CREATORS_PLACEHOLDER
+from riv.resolvers.utils import CREATORS_PLACEHOLDER, PUBLICATION_DATE_PLACEHOLDER, TITLE_PLACEHOLDER
 from oarepo_ui.resources.components import UIResourceComponent
 
 if TYPE_CHECKING:
@@ -35,6 +35,7 @@ class PlaceholderRemoverComponent(UIResourceComponent):
         """
         if record["metadata"]["title"] == TITLE_PLACEHOLDER:
             record["metadata"]["title"] = ""
+        if record["metadata"]["publication_date"] == PUBLICATION_DATE_PLACEHOLDER:
             record["metadata"]["publication_date"] = ""
 
         creators = record["metadata"].get("creators", [])
