@@ -6,6 +6,19 @@ from invenio_rdm_records.resources.serializers.datacite.schema import (
     DataCite43Schema,
 )
 
+
+def _access_right(access):
+    """Return the OpenAIRE access right of a record.
+
+    The access status is not used: NMA stores no files, so it is metadata-only even for open data.
+    """
+    if access.get("embargo", {}).get("active"):
+        return "embargoed"
+    if access["record"] == access["files"] == "public":
+        return "open"
+    return "restricted"
+
+
 class OpenAIREXMLSerializer(MarshmallowSerializer):
     """JSON based DataCite XML serializer for records."""
 
@@ -63,5 +76,8 @@ class OpenAIREXMLSerializer(MarshmallowSerializer):
             data["relatedIdentifiers"].append(link_to_original)
 
         data["publicationYear"] = str(data["publicationYear"])[:4]
+
+        access_right = {"rightsUri": f"info:eu-repo/semantics/{_access_right(obj['access'])}Access"}
+        data["rightsList"] = [access_right, *data.get("rightsList", [])]
 
         return data
