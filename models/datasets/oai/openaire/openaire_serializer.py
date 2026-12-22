@@ -1,23 +1,11 @@
 from . import schema_openaire
+from ccmm_invenio.resources.serializers.ccmm.schema.access import access_right
 from flask_resources import BaseListSchema, MarshmallowSerializer
 from flask_resources.serializers import SimpleSerializer
 from invenio_rdm_records.contrib.journal.processors import JournalDataciteDumper
 from invenio_rdm_records.resources.serializers.datacite.schema import (
     DataCite43Schema,
 )
-
-
-def _access_right(access):
-    """Return the OpenAIRE access right of a record.
-
-    The access status is not used: NMA stores no files, so it is metadata-only even for open data.
-    """
-    if access.get("embargo", {}).get("active"):
-        return "embargoed"
-    if access["record"] == access["files"] == "public":
-        return "open"
-    return "restricted"
-
 
 class OpenAIREXMLSerializer(MarshmallowSerializer):
     """JSON based DataCite XML serializer for records."""
@@ -77,7 +65,8 @@ class OpenAIREXMLSerializer(MarshmallowSerializer):
 
         data["publicationYear"] = str(data["publicationYear"])[:4]
 
-        access_right = {"rightsUri": f"info:eu-repo/semantics/{_access_right(obj['access'])}Access"}
-        data["rightsList"] = [access_right, *data.get("rightsList", [])]
+        # without the status: NMA stores no files, so it is metadata-only even for open data
+        access = access_right({**obj["access"], "status": None}, None)
+        data["rightsList"] = [{"rightsUri": f"info:eu-repo/semantics/{access}Access"}, *data.get("rightsList", [])]
 
         return data
