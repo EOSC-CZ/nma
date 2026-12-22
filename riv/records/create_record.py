@@ -1,5 +1,6 @@
 from flask import current_app
 from invenio_access.permissions import system_identity
+from invenio_i18n import lazy_gettext as _
 from invenio_pidstore.errors import PIDAlreadyExists
 from invenio_rdm_records.proxies import current_rdm_records_service
 from invenio_records_resources.proxies import current_service_registry
@@ -28,6 +29,14 @@ grant_data = {
     ]
 }
 
+# a placeholder is published for the missing ones, the user has to be asked to replace it
+REQUIRED_FIELDS = {
+    "title": _("Title"),
+    "publication_date": _("Publication date"),
+    "creators": _("Creators"),
+    "resource_type": _("Resource type"),
+}
+
 
 def create_record(record_data, persistent_url, problems):
     empty_metadata = {
@@ -38,6 +47,19 @@ def create_record(record_data, persistent_url, problems):
         "persistent_url": persistent_url,
     }
     metadata = record_data["metadata"]
+    missing = [str(label) for key, label in REQUIRED_FIELDS.items() if key not in metadata]
+    if missing:
+        problems.append(
+            ResolverProblem(
+                resolver="record_creation",
+                message=_(
+                    "The source of this identifier does not provide all the required information. "
+                    "Please fill in: %(fields)s.",
+                    fields=", ".join(missing),
+                ),
+                level=ResolverProblemLevel.WARNING,
+            )
+        )
     for key, value in empty_metadata.items():
         metadata.setdefault(key, value)
 
@@ -74,7 +96,6 @@ def create_record(record_data, persistent_url, problems):
                 "persistent_url"
             ]
             draft_record.data["metadata"] = empty_metadata
-            from invenio_i18n import lazy_gettext as _
 
             draft_record = datasets_service.update_draft(
                 system_identity, data=draft_record.data, id_=record_data["id"]
@@ -109,7 +130,7 @@ def create_record(record_data, persistent_url, problems):
 
     try:
         # Grant the curators group manage permission (as a support).
-        _ = current_rdm_records_service.access.bulk_create_grants(
+        current_rdm_records_service.access.bulk_create_grants(
             identity=system_identity, id_=draft_record["id"], data=grant_data
         )
     except Exception as e:
