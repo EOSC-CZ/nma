@@ -268,6 +268,33 @@ msgid ""
 "fill in the required information and save the record. "
 msgstr ""
 
+#: riv/views.py:36
+msgid ""
+"Please enter a valid DOI (e.g., 10.xxxx/... or doi:10.xxxx/...) or full URL "
+"(e.g., https://doi.org/... or https://hdl.handle.net/...)"
+msgstr ""
+
+#: riv/records/create_record.py:34
+msgid "Title"
+msgstr ""
+
+#: riv/records/create_record.py:36
+msgid "Creators"
+msgstr ""
+
+#: riv/records/create_record.py:56
+#, python-format
+msgid ""
+"The source of this identifier does not provide all the required information. "
+"Please fill in: %(fields)s."
+msgstr ""
+
+#: riv/resolvers/nma_resolvers.py:93
+msgid ""
+"The metadata could not be read from the source of this identifier. Please "
+"fill it in below."
+msgstr ""
+
 #: /Users/miroslavbauer/Code/github.com/EOSC-CZ/nma/riv/resolvers/base.py:33
 #, python-format
 msgid "Publication date format did not pass validation; format: %(date)s."

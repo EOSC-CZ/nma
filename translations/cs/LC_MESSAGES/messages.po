@@ -195,6 +195,39 @@ msgstr "Zadejte prosím persistentní identifikátor"
 msgid "Please enter a valid DOI (e.g., 10.xxxx/... or doi:10.xxxx/...) or full URL (e.g., https://doi.org/... or https://hdl.handle.net/...)"
 msgstr "Zadejte prosím platné DOI (např. 10.xxxx/... nebo doi:10.xxxx/...) nebo úplné URL (např. https://doi.org/... nebo https://hdl.handle.net/...)"
 
+#: riv/records/create_record.py:34
+msgid "Title"
+msgstr "Název"
+
+#: riv/records/create_record.py:36
+msgid "Creators"
+msgstr "Autoři"
+
+#: riv/records/create_record.py:56
+#, python-format
+msgid ""
+"The source of this identifier does not provide all the required information. "
+"Please fill in: %(fields)s."
+msgstr ""
+"Zdroj tohoto identifikátoru neposkytuje všechny povinné údaje. Doplňte "
+"prosím: %(fields)s."
+
+#: riv/records/create_record.py:107
+msgid ""
+"Due to an unexpected error, the data could not be loaded correctly. Please "
+"fill in the required information and save the record. "
+msgstr ""
+"Kvůli neočekávané chybě se data nepodařilo správně načíst. Vyplňte prosím "
+"povinné údaje a uložte záznam."
+
+#: riv/resolvers/nma_resolvers.py:93
+msgid ""
+"The metadata could not be read from the source of this identifier. Please "
+"fill it in below."
+msgstr ""
+"Metadata se ze zdroje tohoto identifikátoru nepodařilo načíst. Vyplňte je "
+"prosím níže."
+
 #: /home/work/code/nma/ui/datasets/templates/semantic-ui/datasets/DepositCreate.jinja:64
 msgid ""
 "NMD can discover metadata primarily for datasets identified by <a "
@@ -929,13 +962,6 @@ msgstr ""
 #~ msgstr ""
 #~ "Zadejte prosím platnou adresu URL (např. https://doi.org/... nebo "
 #~ "https://hdl.handle.net/...)"
-
-#~ msgid ""
-#~ "Due to an unexpected error, the data could not be loaded correctly. Please "
-#~ "fill in the required information and save the record. "
-#~ msgstr ""
-#~ "Kvůli neočekávané chybě se data nepodařilo správně načíst. Vyplňte prosím "
-#~ "povinné údaje a uložte záznam."
 
 #~ msgid "Publication date format did not pass validation; format: %(date)s."
 #~ msgstr "Formát data publikace neprošel validací; formát: %(date)s."
