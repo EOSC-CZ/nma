@@ -47,6 +47,7 @@ from riv.records.system_fields import (
 )
 from .records.is_harvested_dumper import IsHarvestedDumperExt
 from .deserializers import DataCiteJSONDeserializer, DataCiteXMLDeserializer
+from .exports import AddDOIToExports
 from .permissions import DatasetsPermissionPolicyMixin
 from .services.components import (
     ExternalPIDComponent,
@@ -212,6 +213,7 @@ datasets_model = model(
             oai_schema="http://schema.datacite.org/oai/oai-1.1/oai.xsd",
             oai_namespace="http://schema.datacite.org/oai/oai-1.1/",
         ),
+        AddDOIToExports(),
         AddMetadataImport(
             code="datacite-xml",
             name=_("DataCite XML"),
