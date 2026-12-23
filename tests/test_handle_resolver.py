@@ -77,3 +77,18 @@ def test_the_edit_grant_mail_is_queued_without_a_problem(monkeypatch):
     assert problems == []
     assert queued[0]["type"] == "dataset-edit-grant"
     assert queued[0]["context"]["record"] == {"datasets": "handle/1/2"}
+
+
+@pytest.mark.parametrize(
+    "identifier, claimed",
+    [
+        (URL, True),
+        ("http://hdl.handle.net/11372/LRT-1028", True),
+        ("https://doi.org/10.1234/abc", False),
+        ("https://example.org/x", False),
+        ("ivo://cds.vizier/j/a+a/714/a46", False),
+        ("asdfoid://vblah.asdfas/123", False),
+    ],
+)
+def test_only_handle_urls_are_claimed(resolver, identifier, claimed):
+    assert resolver.can_resolve(identifier) is claimed
